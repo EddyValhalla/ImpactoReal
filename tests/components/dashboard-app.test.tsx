@@ -51,7 +51,8 @@ describe("DashboardApp — Passo C integration", () => {
     expect(screen.getByText(/Resumo diário de prazos processuais/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Comercial" }));
-    expect(screen.getByText(/22 leads carregados/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Tabela de leads")).toBeInTheDocument();
+    expect(screen.getByText("Clínica Sorriso Pleno")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Clientes e Resultados" }));
     expect(screen.getByText("Clínica Aurora Odontologia")).toBeInTheDocument();
@@ -90,7 +91,7 @@ describe("DashboardApp — Passo C integration", () => {
     await waitFor(() => {
       expect(screen.getByRole("status")).toHaveTextContent(/Dados atualizados às/);
     });
-    expect(screen.getByText("MRR ativo")).toBeInTheDocument();
+    expect(screen.getByText("MRR")).toBeInTheDocument();
   });
 
   it("renders empty state when snapshot arrays are empty", () => {

@@ -4,13 +4,15 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
+import { CommercialModule } from "@/components/modules/commercial-module";
+import { OverviewModule } from "@/components/modules/overview-module";
 import { Badge, type Tone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, SectionLabel } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StateView } from "@/components/ui/state-view";
 import { NAV_ITEMS, type ModuleId } from "@/lib/navigation";
-import type { AutomationStatus, DashboardSnapshot, LeadStage } from "@/types/dashboard";
+import type { AutomationStatus, DashboardSnapshot } from "@/types/dashboard";
 
 interface DashboardAppProps {
   initialSnapshot: DashboardSnapshot | null;
@@ -18,14 +20,6 @@ interface DashboardAppProps {
   providerMode: "demo" | "supabase";
   userEmail: string | null;
 }
-
-const STAGE_LABEL: Record<LeadStage, string> = {
-  novo: "Novo",
-  diagnostico: "Diagnóstico",
-  proposta: "Proposta",
-  fechado: "Fechado",
-  perdido: "Perdido",
-};
 
 const AUTOMATION_TONE: Record<AutomationStatus, Tone> = {
   ativa: "positive",
@@ -70,128 +64,21 @@ function ModulePreview({
   moduleId,
   snapshot,
   onRefresh,
+  onNavigate,
 }: {
   moduleId: ModuleId;
   snapshot: DashboardSnapshot;
   onRefresh: () => void;
+  onNavigate: (id: ModuleId) => void;
 }) {
   const failingAutomations = snapshot.automations.filter((item) => item.status === "erro");
-  const activeClients = snapshot.clients.filter((item) => item.status === "ativo");
-  const mrr = activeClients.reduce((sum, item) => sum + item.monthlyRecurring, 0);
-  const totalHoursSaved = snapshot.clients.reduce((sum, item) => sum + item.monthlyHoursSaved, 0);
 
   if (moduleId === "overview") {
-    const isEmpty =
-      snapshot.leads.length === 0 &&
-      snapshot.clients.length === 0 &&
-      snapshot.automations.length === 0 &&
-      snapshot.ledger.length === 0;
-
-    if (isEmpty) {
-      return (
-        <StateView
-          kind="empty"
-          title="Nenhum dado registrado ainda"
-          description="Conecte seus primeiros leads, clientes ou lançamentos no Supabase para popular a visão geral."
-          actionLabel="Atualizar dados"
-          onAction={onRefresh}
-        />
-      );
-    }
-
-    return (
-      <div className="space-y-6">
-        {failingAutomations.length > 0 && (
-          <div
-            role="alert"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-danger/30 bg-danger/10 px-4 py-3 text-14 text-danger"
-          >
-            <div className="flex items-center gap-2.5">
-              <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span>
-                {failingAutomations.length} automação em erro:{" "}
-                <strong className="font-semibold">{failingAutomations[0]?.name}</strong>
-              </span>
-            </div>
-            <Badge tone="danger">Atenção imediata</Badge>
-          </div>
-        )}
-
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="p-5">
-            <SectionLabel>Leads no provider</SectionLabel>
-            <p className="mt-2 text-32 font-bold tracking-[-0.03em] text-fg">{snapshot.leads.length}</p>
-            <p className="mt-1 text-13 text-muted">
-              {snapshot.leads.filter((lead) => lead.stage === "fechado").length} fechados no histórico
-            </p>
-          </Card>
-
-          <Card className="p-5">
-            <SectionLabel>MRR ativo</SectionLabel>
-            <p className="mt-2 text-32 font-bold tracking-[-0.03em] text-lime">{BRL.format(mrr)}</p>
-            <p className="mt-1 text-13 text-muted">{activeClients.length} clientes ativos</p>
-          </Card>
-
-          <Card className="p-5">
-            <SectionLabel>Horas economizadas / mês</SectionLabel>
-            <p className="mt-2 text-32 font-bold tracking-[-0.03em] text-fg">{totalHoursSaved}h</p>
-            <p className="mt-1 text-13 text-positive">
-              {snapshot.automations.filter((item) => item.status === "ativa").length} de {snapshot.automations.length}{" "}
-              fluxos ativos
-            </p>
-          </Card>
-        </div>
-
-        <Card className="p-5">
-          <SectionLabel>Status da etapa</SectionLabel>
-          <p className="mt-2 text-14 text-muted">
-            Dados reais carregados do adaptador <strong className="text-fg">{snapshot.provider}</strong> (
-            {snapshot.executions.length} execuções e {snapshot.ledger.length} lançamentos). Os 6 KPIs completos,
-            gráficos de 6 meses, funil e lista de próximas ações entram na Etapa 4.
-          </p>
-        </Card>
-      </div>
-    );
+    return <OverviewModule snapshot={snapshot} onRefresh={onRefresh} onNavigate={onNavigate} />;
   }
 
   if (moduleId === "commercial") {
-    if (snapshot.leads.length === 0) {
-      return (
-        <StateView
-          kind="empty"
-          title="Nenhum lead encontrado"
-          description="Cadastre ou sincronize leads para acompanhar o funil comercial."
-          actionLabel="Atualizar dados"
-          onAction={onRefresh}
-        />
-      );
-    }
-
-    return (
-      <Card className="space-y-4 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <SectionLabel>Dados reais do provider</SectionLabel>
-            <p className="mt-1 text-16 font-semibold">{snapshot.leads.length} leads carregados</p>
-          </div>
-          <Badge tone="neutral">Módulo completo na Etapa 4</Badge>
-        </div>
-        <ul className="divide-y divide-line">
-          {snapshot.leads.slice(0, 5).map((lead) => (
-            <li key={lead.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-14">
-              <div>
-                <p className="font-medium text-fg">{lead.company}</p>
-                <p className="text-12 text-muted">{lead.contactName}</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Badge tone={lead.stage === "fechado" ? "positive" : "neutral"}>{STAGE_LABEL[lead.stage]}</Badge>
-                <span className="text-14 font-medium text-fg">{BRL.format(lead.estimatedValue)}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Card>
-    );
+    return <CommercialModule snapshot={snapshot} onRefresh={onRefresh} />;
   }
 
   if (moduleId === "clients") {
@@ -465,7 +352,7 @@ export function DashboardApp({
           onAction={refreshData}
         />
       ) : (
-        <ModulePreview moduleId={active} snapshot={snapshot} onRefresh={refreshData} />
+        <ModulePreview moduleId={active} snapshot={snapshot} onRefresh={refreshData} onNavigate={setActive} />
       )}
     </AppShell>
   );
