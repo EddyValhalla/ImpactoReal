@@ -48,27 +48,31 @@ export async function POST(request: Request) {
     );
   }
 
-  const now = new Date().toISOString();
-  const payload = parsed.data;
-  const { data, error } = await auth.client
-    .from("leads")
-    .insert({
-      company: payload.company,
-      contact_name: payload.contactName,
-      segment: payload.segment,
-      origin: payload.origin,
-      stage: payload.stage,
-      estimated_value: payload.estimatedValue,
-      closed_at: payload.stage === "fechado" ? now : null,
-      next_action: payload.nextAction ?? null,
-      next_action_due_on: payload.nextActionDueOn ?? null,
-    })
-    .select("*")
-    .single();
+  try {
+    const now = new Date().toISOString();
+    const payload = parsed.data;
+    const { data, error } = await auth.client
+      .from("leads")
+      .insert({
+        company: payload.company,
+        contact_name: payload.contactName,
+        segment: payload.segment,
+        origin: payload.origin,
+        stage: payload.stage,
+        estimated_value: payload.estimatedValue,
+        closed_at: payload.stage === "fechado" ? now : null,
+        next_action: payload.nextAction ?? null,
+        next_action_due_on: payload.nextActionDueOn ?? null,
+      })
+      .select("*")
+      .single();
 
-  if (error || !data) {
+    if (error || !data) {
+      return NextResponse.json({ error: "Não foi possível registrar o lead." }, { status: 500, headers: NO_STORE });
+    }
+
+    return NextResponse.json({ lead: mapLead(data) }, { status: 201, headers: NO_STORE });
+  } catch {
     return NextResponse.json({ error: "Não foi possível registrar o lead." }, { status: 500, headers: NO_STORE });
   }
-
-  return NextResponse.json({ lead: mapLead(data) }, { status: 201, headers: NO_STORE });
 }

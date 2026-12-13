@@ -51,7 +51,7 @@ export function ClientsModule({ snapshot, onRefresh }: ClientsModuleProps) {
       <StateView
         kind="empty"
         title="Nenhum cliente cadastrado"
-        description="Quando um cliente iniciar a operação, cards de entrega, horas economizadas e ROI aparecerão aqui."
+        description="Quando um cliente iniciar a operação, painéis de entrega, horas economizadas e ROI aparecerão aqui."
         actionLabel="Atualizar dados"
         onAction={onRefresh}
       />

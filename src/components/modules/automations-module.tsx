@@ -85,7 +85,7 @@ export function AutomationsModule({ snapshot, onRefresh }: AutomationsModuleProp
     } catch {
       setRetryFeedback({
         kind: "error",
-        text: "Falha de comunicação ao chamar o backend do n8n.",
+        text: "Falha de comunicação ao chamar o servidor do n8n.",
       });
     } finally {
       setRetryingId(null);
@@ -236,7 +236,7 @@ export function AutomationsModule({ snapshot, onRefresh }: AutomationsModuleProp
                 {visibleAutomations.map((item) => (
                   <TableRow
                     key={item.id}
-                    className={cn(item.status === "erro" && "bg-danger/10 hover:bg-danger/15")}
+                    className={cn(item.status === "erro" && "border-l-2 border-l-danger bg-graphite/60")}
                   >
                     <TableCell stickyFirst>{item.name}</TableCell>
                     <TableCell className="text-muted">{item.clientName}</TableCell>
@@ -307,7 +307,7 @@ export function AutomationsModule({ snapshot, onRefresh }: AutomationsModuleProp
               </TableHead>
               <TableBody>
                 {metrics.recentExecutions.map((run) => (
-                  <TableRow key={run.id} className={cn(run.status === "erro" && "bg-danger/10")}>
+                  <TableRow key={run.id} className={cn(run.status === "erro" && "border-l-2 border-l-danger bg-graphite/60")}>
                     <TableCell stickyFirst>{run.automationName}</TableCell>
                     <TableCell className="text-muted">{run.clientName}</TableCell>
                     <TableCell>

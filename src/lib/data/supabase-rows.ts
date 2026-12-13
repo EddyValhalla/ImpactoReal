@@ -20,7 +20,15 @@ import {
  * boundary so a drifting schema fails loudly instead of rendering broken data.
  * PostgREST may return `numeric` as number or string, hence the coercion.
  */
-const num = z.coerce.number();
+const num = z.union([
+  z.number().finite(),
+  z
+    .string()
+    .trim()
+    .min(1)
+    .transform((value) => Number(value))
+    .pipe(z.number().finite()),
+]);
 const nullableText = z.string().nullable();
 const nullableIso = z.string().nullable();
 

@@ -54,7 +54,7 @@ export function LoginForm() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="voce@impactoreal.com.br"
-          className="h-10 w-full rounded-control border border-line bg-graphite px-3 text-14 text-fg placeholder:text-muted/60 focus-visible:border-lime"
+          className="h-10 w-full rounded-control border border-line bg-graphite px-3 text-14 text-fg placeholder:text-muted focus-visible:border-lime"
         />
       </div>
 
@@ -71,7 +71,7 @@ export function LoginForm() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="••••••••"
-          className="h-10 w-full rounded-control border border-line bg-graphite px-3 text-14 text-fg placeholder:text-muted/60 focus-visible:border-lime"
+          className="h-10 w-full rounded-control border border-line bg-graphite px-3 text-14 text-fg placeholder:text-muted focus-visible:border-lime"
         />
       </div>
 

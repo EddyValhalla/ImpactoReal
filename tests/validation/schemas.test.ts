@@ -27,6 +27,8 @@ describe("server-side validation schemas", () => {
     expect(createLeadSchema.safeParse({ company: "Empresa", contactName: "Ana", segment: "clinica", origin: "google", estimatedValue: -10 }).success).toBe(false);
     expect(createLeadSchema.safeParse({ company: "Empresa", contactName: "Ana", segment: "inexistente", origin: "google", estimatedValue: 100 }).success).toBe(false);
     expect(createLeadSchema.safeParse({ company: "Empresa", contactName: "Ana", segment: "clinica", origin: "google", estimatedValue: 100, nextActionDueOn: "20/12/2026" }).success).toBe(false);
+    expect(createLeadSchema.safeParse({ company: "Empresa", contactName: "Ana", segment: "clinica", origin: "google", estimatedValue: 100, nextActionDueOn: "2026-02-31" }).success).toBe(false);
+    expect(createLeadSchema.safeParse({ company: "Empresa", contactName: "Ana", segment: "clinica", origin: "google", estimatedValue: "" }).success).toBe(false);
   });
 
   it("validates n8n trigger payloads and caps metadata keys", () => {

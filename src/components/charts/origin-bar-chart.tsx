@@ -48,7 +48,7 @@ export function OriginBarChart({ data }: OriginBarChartProps) {
             }}
             labelStyle={{ color: "var(--ir-muted)", marginBottom: "4px" }}
           />
-          <Bar dataKey="count" name="Leads" radius={[4, 4, 0, 0]} maxBarSize={36}>
+          <Bar dataKey="count" name="Leads" radius={[4, 4, 0, 0]} maxBarSize={36} isAnimationActive={false}>
             {data.map((entry, index) => (
               <Cell
                 key={entry.origin}

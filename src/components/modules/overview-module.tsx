@@ -62,7 +62,8 @@ export function OverviewModule({ snapshot, onRefresh, onNavigate }: OverviewModu
           <div className="flex items-center gap-2.5">
             <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>
-              {automations.failingAutomations.length} automação em erro:{" "}
+              {automations.failingAutomations.length}{" "}
+              {automations.failingAutomations.length === 1 ? "automação em erro" : "automações em erro"}:{" "}
               <strong className="font-semibold">
                 {automations.failingAutomations.map((item) => item.name).join(", ")}
               </strong>
@@ -140,7 +141,10 @@ export function OverviewModule({ snapshot, onRefresh, onNavigate }: OverviewModu
               <SectionLabel>Agenda comercial</SectionLabel>
               <h2 className="mt-1 text-20 font-bold tracking-[-0.02em]">Próximas ações</h2>
             </div>
-            <Badge tone="neutral">{overview.upcomingActions.length} pendentes</Badge>
+            <Badge tone="neutral">
+              {overview.upcomingActions.length}{" "}
+              {overview.upcomingActions.length === 1 ? "pendente" : "pendentes"}
+            </Badge>
           </div>
 
           {overview.upcomingActions.length === 0 ? (

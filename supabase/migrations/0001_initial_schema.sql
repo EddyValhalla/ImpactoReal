@@ -85,8 +85,9 @@ create table public.automacoes (
   updated_at       timestamptz not null default now()
 );
 
-create index automacoes_owner_status_idx on public.automacoes (owner_id, status);
-create index automacoes_cliente_idx      on public.automacoes (cliente_id);
+create index automacoes_owner_status_idx  on public.automacoes (owner_id, status);
+create index automacoes_owner_created_idx on public.automacoes (owner_id, created_at desc);
+create index automacoes_cliente_idx       on public.automacoes (cliente_id);
 
 -- ------------------------------------------------------------- execucoes
 create table public.execucoes (
@@ -99,7 +100,7 @@ create table public.execucoes (
   error_message text,
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
-  check (status <> 'erro' or error_message is not null)
+  check (status <> 'erro' or (error_message is not null and length(btrim(error_message)) > 0))
 );
 
 create index execucoes_automacao_started_idx on public.execucoes (automacao_id, started_at desc);
@@ -146,7 +147,7 @@ alter table public.automacoes  force row level security;
 alter table public.execucoes   force row level security;
 alter table public.lancamentos force row level security;
 
-revoke all on public.leads, public.clientes, public.automacoes, public.execucoes, public.lancamentos from anon;
+revoke all on public.leads, public.clientes, public.automacoes, public.execucoes, public.lancamentos from public, anon, authenticated;
 grant select, insert, update, delete
   on public.leads, public.clientes, public.automacoes, public.execucoes, public.lancamentos
   to authenticated;

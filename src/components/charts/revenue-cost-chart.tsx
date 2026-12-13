@@ -56,6 +56,7 @@ export function RevenueCostChart({ data }: RevenueCostChartProps) {
             name="Receita recorrente"
             fill="var(--ir-muted)"
             maxBarSize={36}
+            isAnimationActive={false}
           />
           <Bar
             dataKey="project"
@@ -64,6 +65,7 @@ export function RevenueCostChart({ data }: RevenueCostChartProps) {
             fill="var(--ir-chumbo)"
             radius={[4, 4, 0, 0]}
             maxBarSize={36}
+            isAnimationActive={false}
           />
           <Line
             type="monotone"
@@ -73,6 +75,7 @@ export function RevenueCostChart({ data }: RevenueCostChartProps) {
             strokeWidth={2.5}
             dot={{ r: 3.5, fill: "var(--ir-danger)", strokeWidth: 0 }}
             activeDot={{ r: 5, fill: "var(--ir-danger)", stroke: "var(--ir-void)", strokeWidth: 2 }}
+            isAnimationActive={false}
           />
         </ComposedChart>
       </ResponsiveContainer>

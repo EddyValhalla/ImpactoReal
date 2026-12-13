@@ -6,7 +6,8 @@ import { resolveDataConfig } from "@/lib/data/config";
 
 export type AuthContext =
   | { mode: "demo"; user: null; client: null }
-  | { mode: "supabase"; user: User | null; client: SupabaseClient };
+  | { mode: "supabase"; user: null; client: null }
+  | { mode: "supabase"; user: User; client: SupabaseClient };
 
 /**
  * Creates a per-request Supabase server client bound to Next.js cookies.
@@ -50,7 +51,7 @@ export async function getAuthContext(): Promise<AuthContext> {
 
   const { data, error } = await client.auth.getUser();
   if (error || !data.user) {
-    return { mode: "supabase", user: null, client };
+    return { mode: "supabase", user: null, client: null };
   }
   return { mode: "supabase", user: data.user, client };
 }

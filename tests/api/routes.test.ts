@@ -74,7 +74,7 @@ describe("BFF API routes", () => {
     expect(validInDemo.status).toBe(409);
   });
 
-  it("POST /api/n8n/trigger rejects invalid payloads with 400 and unconfigured webhook with 503", async () => {
+  it("POST /api/n8n/trigger rejects invalid payloads with 400, blocks demo mode with 409, and returns 503 when unconfigured in supabase mode", async () => {
     mockGetAuthContext.mockResolvedValue({ mode: "demo", user: null, client: null });
 
     const invalid = await n8nTriggerPost(
@@ -84,6 +84,20 @@ describe("BFF API routes", () => {
       }),
     );
     expect(invalid.status).toBe(400);
+
+    const blockedInDemo = await n8nTriggerPost(
+      new Request("http://localhost/api/n8n/trigger", {
+        method: "POST",
+        body: JSON.stringify({ event: "automation_retry", entityId: "demo-auto-4" }),
+      }),
+    );
+    expect(blockedInDemo.status).toBe(409);
+
+    mockGetAuthContext.mockResolvedValue({
+      mode: "supabase",
+      user: { id: "user-1", email: "fundador@impactoreal.com.br" },
+      client: {},
+    });
 
     const unconfigured = await n8nTriggerPost(
       new Request("http://localhost/api/n8n/trigger", {

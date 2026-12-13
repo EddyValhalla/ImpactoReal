@@ -27,13 +27,13 @@ export default function LoginPage() {
           {config.kind === "demo" ? (
             <div className="space-y-4">
               <p className="rounded-control border border-line bg-graphite px-3 py-2.5 text-13 text-muted">
-                O painel está em modo demonstração e não exige login.
+                O painel está em modo demonstração e não exige autenticação.
               </p>
               <Link
                 href="/"
                 className="inline-flex h-10 w-full items-center justify-center rounded-control bg-lime px-4 text-14 font-semibold text-void transition-colors duration-150 hover:bg-lime-dim"
               >
-                Abrir painel em modo demo
+                Abrir painel em modo demonstração
               </Link>
             </div>
           ) : (

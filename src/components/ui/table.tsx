@@ -92,9 +92,9 @@ export function TableHeaderCell({
         >
           <span>{children}</span>
           {sortDirection === "asc" ? (
-            <ArrowUp aria-hidden="true" className="h-3.5 w-3.5 text-lime" />
+            <ArrowUp aria-hidden="true" className="h-3.5 w-3.5 text-fg" />
           ) : sortDirection === "desc" ? (
-            <ArrowDown aria-hidden="true" className="h-3.5 w-3.5 text-lime" />
+            <ArrowDown aria-hidden="true" className="h-3.5 w-3.5 text-fg" />
           ) : (
             <ArrowUpDown aria-hidden="true" className="h-3.5 w-3.5 opacity-60" />
           )}

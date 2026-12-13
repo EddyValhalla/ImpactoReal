@@ -54,6 +54,7 @@ export function LeadsClosingsChart({ data }: LeadsClosingsChartProps) {
             fill="var(--ir-chumbo)"
             radius={[4, 4, 0, 0]}
             maxBarSize={36}
+            isAnimationActive={false}
           />
           <Line
             type="monotone"
@@ -63,6 +64,7 @@ export function LeadsClosingsChart({ data }: LeadsClosingsChartProps) {
             strokeWidth={2.5}
             dot={{ r: 3.5, fill: "var(--ir-lime)", strokeWidth: 0 }}
             activeDot={{ r: 5, fill: "var(--ir-lime)", stroke: "var(--ir-void)", strokeWidth: 2 }}
+            isAnimationActive={false}
           />
         </ComposedChart>
       </ResponsiveContainer>

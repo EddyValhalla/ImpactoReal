@@ -19,8 +19,11 @@ export function getDataConfig(): DataConfig {
  */
 export function getDataProvider(client?: SupabaseClient | null): DataProvider {
   const config = getDataConfig();
-  if (config.kind !== "supabase" || !client) {
+  if (config.kind !== "supabase") {
     return createDemoProvider();
+  }
+  if (!client) {
+    throw new Error("Sessão Supabase obrigatória para acessar o provedor de dados.");
   }
   return createSupabaseProvider(client);
 }

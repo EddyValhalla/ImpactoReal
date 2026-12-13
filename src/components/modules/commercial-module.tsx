@@ -292,7 +292,7 @@ export function CommercialModule({ snapshot, onRefresh }: CommercialModuleProps)
                 {filteredLeads.map((lead) => (
                   <TableRow
                     key={lead.id}
-                    className={cn(lead.isStalled && "bg-danger/10 hover:bg-danger/15")}
+                    className={cn(lead.isStalled && "border-l-2 border-l-danger bg-graphite/60")}
                   >
                     <TableCell stickyFirst className={cn(lead.isStalled && "bg-surface")}>
                       <div className="space-y-0.5">

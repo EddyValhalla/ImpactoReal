@@ -74,6 +74,7 @@ export function AppShell({
             onClick={() => setDrawerOpen(true)}
             aria-label="Abrir menu"
             aria-haspopup="dialog"
+            aria-expanded={drawerOpen}
             className="flex h-9 w-9 items-center justify-center rounded-control text-muted hover:bg-surface hover:text-fg"
           >
             <Menu aria-hidden="true" className="h-5 w-5" />

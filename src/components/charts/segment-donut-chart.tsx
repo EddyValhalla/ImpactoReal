@@ -33,6 +33,7 @@ export function SegmentDonutChart({ data }: SegmentDonutChartProps) {
               paddingAngle={2}
               stroke="var(--ir-surface)"
               strokeWidth={2}
+              isAnimationActive={false}
             >
               {data.map((entry, index) => (
                 <Cell

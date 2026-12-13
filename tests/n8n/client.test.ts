@@ -1,4 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { resolveN8nConfig, triggerN8nWebhook } from "@/lib/n8n/client";
 
 describe("n8n webhook client", () => {

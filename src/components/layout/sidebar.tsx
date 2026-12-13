@@ -60,6 +60,7 @@ function SidebarFooter({ collapsed, providerMode, userEmail, onLogout, loggingOu
     return (
       <div className="flex flex-col items-center gap-2 px-2 pb-3">
         <span
+          role="img"
           title={providerMode === "supabase" ? "Supabase conectado" : "Modo demonstração"}
           aria-label={providerMode === "supabase" ? "Supabase conectado" : "Modo demonstração"}
           className={cn(
@@ -172,7 +173,8 @@ interface DrawerProps extends SessionMeta {
   onNavigate: (id: ModuleId) => void;
 }
 
-const FOCUSABLE = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
+const FOCUSABLE =
+  "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
 export function MobileDrawer({
   active,

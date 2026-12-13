@@ -42,7 +42,7 @@ describe("access policy — migrations", () => {
   });
 
   it("does not expose tables to the anon role", () => {
-    expect(sql).toMatch(/revoke all on .* from anon/is);
+    expect(sql).toMatch(/revoke all on .* from [^;]*\banon\b/is);
     expect(sql).not.toMatch(/grant [^;]* to anon/i);
   });
 

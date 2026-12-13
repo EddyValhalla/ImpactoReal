@@ -6,7 +6,7 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
     <input
       className={cn(
         "h-9 w-full rounded-control border border-line bg-graphite px-3 text-14 text-fg",
-        "placeholder:text-muted/60 transition-colors duration-150 focus-visible:border-lime",
+        "placeholder:text-muted transition-colors duration-150 focus-visible:border-lime",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}

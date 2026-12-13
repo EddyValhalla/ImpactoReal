@@ -62,7 +62,7 @@ export function HoursBarChart({ clients }: HoursBarChartProps) {
             }}
             formatter={(value) => [`${value}h / mês`, "Horas economizadas"]}
           />
-          <Bar dataKey="hours" name="Horas/mês" radius={[0, 4, 4, 0]} maxBarSize={26}>
+          <Bar dataKey="hours" name="Horas/mês" radius={[0, 4, 4, 0]} maxBarSize={26} isAnimationActive={false}>
             {data.map((entry, index) => (
               <Cell
                 key={entry.id}

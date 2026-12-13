@@ -1,3 +1,4 @@
+import "server-only";
 import type { N8nTriggerInput } from "@/lib/validation/schemas";
 
 export interface N8nConfig {
@@ -67,6 +68,7 @@ export async function triggerN8nWebhook(
     const response = await fetchImpl(config.webhookUrl, {
       method: "POST",
       headers,
+      redirect: "error",
       body: JSON.stringify({
         event: input.event,
         entityId: input.entityId,
@@ -77,7 +79,7 @@ export async function triggerN8nWebhook(
     });
 
     if (!response.ok) {
-      return { ok: false, status: response.status, reason: "upstream-error" };
+      return { ok: false, status: 502, reason: "upstream-error" };
     }
     return { ok: true, status: response.status };
   } catch {

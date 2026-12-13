@@ -26,13 +26,21 @@ export async function POST(request: Request) {
     );
   }
 
+  if (auth.mode === "demo") {
+    return NextResponse.json(
+      { error: "Modo demonstração não dispara webhooks externos do n8n." },
+      { status: 409, headers: NO_STORE },
+    );
+  }
+
   const result = await triggerN8nWebhook(parsed.data);
   if (!result.ok) {
     const message =
       result.reason === "not-configured"
         ? "Webhook n8n não configurado no servidor."
         : "Não foi possível disparar a automação no n8n.";
-    return NextResponse.json({ error: message }, { status: result.status, headers: NO_STORE });
+    const status = result.reason === "not-configured" ? 503 : 502;
+    return NextResponse.json({ error: message }, { status, headers: NO_STORE });
   }
 
   return NextResponse.json({ ok: true }, { status: 202, headers: NO_STORE });

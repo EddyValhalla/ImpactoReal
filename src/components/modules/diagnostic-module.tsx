@@ -204,7 +204,7 @@ function SlideContent({ slideIndex, deck }: { slideIndex: number; deck: Diagnost
           </div>
 
           <div className="rounded-card border border-line bg-graphite p-6">
-            <SectionLabel>Retorno estimado (Payback)</SectionLabel>
+            <SectionLabel>Tempo de retorno</SectionLabel>
             <p className="mt-3 text-44 font-bold leading-none tracking-[-0.04em] text-positive tabular-nums">
               {formatNumber(deck.quarter.paybackMonths)}m
             </p>
@@ -418,7 +418,12 @@ export function DiagnosticModule({ snapshot, onRefresh }: DiagnosticModuleProps)
           isFullscreen && "flex min-h-dvh flex-col justify-center bg-void p-6 md:p-12",
         )}
       >
-        <Card className="overflow-hidden border-line bg-surface">
+        <Card
+          id="diagnostic-slide-panel"
+          role="tabpanel"
+          aria-label={`Slide ${slideIndex + 1}: ${SLIDE_TITLES[slideIndex]}`}
+          className="overflow-hidden border-line bg-surface"
+        >
           <SlideContent slideIndex={slideIndex} deck={activeDeck} />
         </Card>
 
@@ -445,7 +450,7 @@ export function DiagnosticModule({ snapshot, onRefresh }: DiagnosticModuleProps)
             </Button>
           </div>
 
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Etapas do diagnóstico">
+          <div className="flex items-center gap-1" role="tablist" aria-label="Etapas do diagnóstico">
             {SLIDE_TITLES.map((title, idx) => {
               const active = idx === slideIndex;
               return (
@@ -454,13 +459,19 @@ export function DiagnosticModule({ snapshot, onRefresh }: DiagnosticModuleProps)
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="diagnostic-slide-panel"
                   aria-label={`Slide ${idx + 1}: ${title}`}
                   onClick={() => setSlideIndex(idx)}
-                  className={cn(
-                    "h-2 rounded-pill transition-all duration-150",
-                    active ? "w-8 bg-lime" : "w-2 bg-chumbo hover:bg-muted",
-                  )}
-                />
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center rounded-pill"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-2 rounded-pill transition-all duration-150",
+                      active ? "w-6 bg-fg" : "w-2 bg-chumbo hover:bg-muted",
+                    )}
+                  />
+                </button>
               );
             })}
           </div>

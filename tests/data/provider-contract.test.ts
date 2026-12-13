@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { createDemoProvider } from "@/lib/data/demo-adapter";
 import { loadSnapshot, type DataProvider } from "@/lib/data/provider";
 import { createSupabaseProvider } from "@/lib/data/supabase-adapter";
