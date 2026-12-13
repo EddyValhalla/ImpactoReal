@@ -1,10 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { LogOut, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { Badge } from "@/components/ui/badge";
 import { BRAND_SLOGAN, NAV_ITEMS, type ModuleId } from "@/lib/navigation";
 import { cn } from "@/lib/cn";
+
+export interface SessionMeta {
+  providerMode: "demo" | "supabase";
+  userEmail?: string | null;
+  onLogout?: () => void;
+  loggingOut?: boolean;
+}
 
 interface NavListProps {
   active: ModuleId;
@@ -43,19 +51,85 @@ function NavList({ active, collapsed, onNavigate }: NavListProps) {
   );
 }
 
-function SidebarFooter({ collapsed }: { collapsed: boolean }) {
-  if (collapsed) return null;
-  return <p className="ir-label px-6 pb-4 text-12 leading-relaxed">{BRAND_SLOGAN}</p>;
+interface SidebarFooterProps extends SessionMeta {
+  collapsed: boolean;
 }
 
-interface SidebarProps {
+function SidebarFooter({ collapsed, providerMode, userEmail, onLogout, loggingOut }: SidebarFooterProps) {
+  if (collapsed) {
+    return (
+      <div className="flex flex-col items-center gap-2 px-2 pb-3">
+        <span
+          title={providerMode === "supabase" ? "Supabase conectado" : "Modo demonstração"}
+          aria-label={providerMode === "supabase" ? "Supabase conectado" : "Modo demonstração"}
+          className={cn(
+            "h-2.5 w-2.5 rounded-pill",
+            providerMode === "supabase" ? "bg-positive" : "bg-muted",
+          )}
+        />
+        {providerMode === "supabase" && onLogout && (
+          <button
+            type="button"
+            onClick={onLogout}
+            disabled={loggingOut}
+            aria-label="Sair da conta"
+            title="Sair"
+            className="flex h-9 w-9 items-center justify-center rounded-control text-muted transition-colors duration-150 hover:bg-surface hover:text-fg disabled:opacity-50"
+          >
+            <LogOut aria-hidden="true" className="h-[18px] w-[18px]" />
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3 px-4 pb-4">
+      <div className="space-y-2 rounded-control border border-line bg-surface p-3">
+        <div className="flex items-center justify-between gap-2">
+          <Badge tone={providerMode === "supabase" ? "positive" : "neutral"}>
+            {providerMode === "supabase" ? "Supabase ativo" : "Modo demonstração"}
+          </Badge>
+        </div>
+        {providerMode === "supabase" && userEmail && (
+          <p className="truncate text-12 text-muted" title={userEmail}>
+            {userEmail}
+          </p>
+        )}
+        {providerMode === "supabase" && onLogout && (
+          <button
+            type="button"
+            onClick={onLogout}
+            disabled={loggingOut}
+            className="flex h-8 w-full items-center justify-center gap-2 rounded-control border border-line bg-surface-2 px-3 text-13 font-medium text-fg transition-colors duration-150 hover:border-chumbo hover:bg-chumbo disabled:opacity-50"
+          >
+            <LogOut aria-hidden="true" className="h-3.5 w-3.5" />
+            <span>{loggingOut ? "Saindo..." : "Sair"}</span>
+          </button>
+        )}
+      </div>
+      <p className="ir-label px-2 text-12 leading-relaxed">{BRAND_SLOGAN}</p>
+    </div>
+  );
+}
+
+interface SidebarProps extends SessionMeta {
   active: ModuleId;
   collapsed: boolean;
   onToggleCollapsed: () => void;
   onNavigate: (id: ModuleId) => void;
 }
 
-export function DesktopSidebar({ active, collapsed, onToggleCollapsed, onNavigate }: SidebarProps) {
+export function DesktopSidebar({
+  active,
+  collapsed,
+  onToggleCollapsed,
+  onNavigate,
+  providerMode,
+  userEmail,
+  onLogout,
+  loggingOut,
+}: SidebarProps) {
   return (
     <aside
       className="fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-line bg-graphite transition-[width] duration-200 ease-out md:flex"
@@ -65,7 +139,13 @@ export function DesktopSidebar({ active, collapsed, onToggleCollapsed, onNavigat
         <Logo showWordmark={!collapsed} />
       </div>
       <NavList active={active} collapsed={collapsed} onNavigate={onNavigate} />
-      <SidebarFooter collapsed={collapsed} />
+      <SidebarFooter
+        collapsed={collapsed}
+        providerMode={providerMode}
+        userEmail={userEmail}
+        onLogout={onLogout}
+        loggingOut={loggingOut}
+      />
       <div className={cn("border-t border-line p-3", collapsed && "flex justify-center")}>
         <button
           type="button"
@@ -85,7 +165,7 @@ export function DesktopSidebar({ active, collapsed, onToggleCollapsed, onNavigat
   );
 }
 
-interface DrawerProps {
+interface DrawerProps extends SessionMeta {
   active: ModuleId;
   open: boolean;
   onClose: () => void;
@@ -94,7 +174,16 @@ interface DrawerProps {
 
 const FOCUSABLE = "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])";
 
-export function MobileDrawer({ active, open, onClose, onNavigate }: DrawerProps) {
+export function MobileDrawer({
+  active,
+  open,
+  onClose,
+  onNavigate,
+  providerMode,
+  userEmail,
+  onLogout,
+  loggingOut,
+}: DrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -160,7 +249,13 @@ export function MobileDrawer({ active, open, onClose, onNavigate }: DrawerProps)
             onClose();
           }}
         />
-        <SidebarFooter collapsed={false} />
+        <SidebarFooter
+          collapsed={false}
+          providerMode={providerMode}
+          userEmail={userEmail}
+          onLogout={onLogout}
+          loggingOut={loggingOut}
+        />
       </div>
     </div>
   );

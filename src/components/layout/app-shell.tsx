@@ -3,10 +3,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Menu } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { DesktopSidebar, MobileDrawer } from "@/components/layout/sidebar";
+import { DesktopSidebar, MobileDrawer, type SessionMeta } from "@/components/layout/sidebar";
 import type { ModuleId } from "@/lib/navigation";
 
-interface AppShellProps {
+interface AppShellProps extends SessionMeta {
   active: ModuleId;
   onNavigate: (id: ModuleId) => void;
   children: ReactNode;
@@ -14,7 +14,15 @@ interface AppShellProps {
 
 const TABLET_QUERY = "(min-width: 768px) and (max-width: 1023px)";
 
-export function AppShell({ active, onNavigate, children }: AppShellProps) {
+export function AppShell({
+  active,
+  onNavigate,
+  providerMode,
+  userEmail,
+  onLogout,
+  loggingOut,
+  children,
+}: AppShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -43,12 +51,20 @@ export function AppShell({ active, onNavigate, children }: AppShellProps) {
         collapsed={collapsed}
         onToggleCollapsed={() => setCollapsed((value) => !value)}
         onNavigate={onNavigate}
+        providerMode={providerMode}
+        userEmail={userEmail}
+        onLogout={onLogout}
+        loggingOut={loggingOut}
       />
       <MobileDrawer
         active={active}
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         onNavigate={onNavigate}
+        providerMode={providerMode}
+        userEmail={userEmail}
+        onLogout={onLogout}
+        loggingOut={loggingOut}
       />
 
       <div className="transition-[padding] duration-200 ease-out md:pl-(--sb)">
