@@ -2,17 +2,21 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CheckCircle2, RefreshCw } from "lucide-react";
+import { CheckCircle2, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
+import { AutomationsModule } from "@/components/modules/automations-module";
+import { ClientsModule } from "@/components/modules/clients-module";
 import { CommercialModule } from "@/components/modules/commercial-module";
+import { FinancialModule } from "@/components/modules/financial-module";
 import { OverviewModule } from "@/components/modules/overview-module";
-import { Badge, type Tone } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, SectionLabel } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StateView } from "@/components/ui/state-view";
+import { formatCurrency } from "@/lib/format";
 import { NAV_ITEMS, type ModuleId } from "@/lib/navigation";
-import type { AutomationStatus, DashboardSnapshot } from "@/types/dashboard";
+import type { DashboardSnapshot } from "@/types/dashboard";
 
 interface DashboardAppProps {
   initialSnapshot: DashboardSnapshot | null;
@@ -20,24 +24,6 @@ interface DashboardAppProps {
   providerMode: "demo" | "supabase";
   userEmail: string | null;
 }
-
-const AUTOMATION_TONE: Record<AutomationStatus, Tone> = {
-  ativa: "positive",
-  pausada: "warn",
-  erro: "danger",
-};
-
-const AUTOMATION_LABEL: Record<AutomationStatus, string> = {
-  ativa: "Ativa",
-  pausada: "Pausada",
-  erro: "Erro",
-};
-
-const BRL = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  maximumFractionDigits: 0,
-});
 
 function LoadingSkeleton() {
   return (
@@ -71,8 +57,6 @@ function ModulePreview({
   onRefresh: () => void;
   onNavigate: (id: ModuleId) => void;
 }) {
-  const failingAutomations = snapshot.automations.filter((item) => item.status === "erro");
-
   if (moduleId === "overview") {
     return <OverviewModule snapshot={snapshot} onRefresh={onRefresh} onNavigate={onNavigate} />;
   }
@@ -82,131 +66,15 @@ function ModulePreview({
   }
 
   if (moduleId === "clients") {
-    if (snapshot.clients.length === 0) {
-      return (
-        <StateView
-          kind="empty"
-          title="Nenhum cliente cadastrado"
-          description="Quando um cliente for registrado no banco, seus resultados e ROI aparecerão aqui."
-          actionLabel="Atualizar dados"
-          onAction={onRefresh}
-        />
-      );
-    }
-
-    return (
-      <Card className="space-y-4 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <SectionLabel>Dados reais do provider</SectionLabel>
-            <p className="mt-1 text-16 font-semibold">{snapshot.clients.length} clientes carregados</p>
-          </div>
-          <Badge tone="neutral">Módulo completo na Etapa 5</Badge>
-        </div>
-        <ul className="divide-y divide-line">
-          {snapshot.clients.map((client) => (
-            <li key={client.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-14">
-              <div>
-                <p className="font-medium text-fg">{client.company}</p>
-                <p className="text-12 text-muted">{client.monthlyHoursSaved}h economizadas/mês</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Badge tone={client.status === "ativo" ? "positive" : "neutral"}>{client.status}</Badge>
-                <span className="text-14 font-medium text-fg">{BRL.format(client.monthlyRecurring)}/mês</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Card>
-    );
+    return <ClientsModule snapshot={snapshot} onRefresh={onRefresh} />;
   }
 
   if (moduleId === "automations") {
-    if (snapshot.automations.length === 0) {
-      return (
-        <StateView
-          kind="empty"
-          title="Nenhuma automação monitorada"
-          description="Conecte os fluxos do n8n para acompanhar execuções e alertas de erro."
-          actionLabel="Atualizar dados"
-          onAction={onRefresh}
-        />
-      );
-    }
-
-    return (
-      <div className="space-y-4">
-        {failingAutomations.length > 0 && (
-          <div
-            role="alert"
-            className="flex items-center gap-2.5 rounded-card border border-danger/30 bg-danger/10 px-4 py-3 text-14 text-danger"
-          >
-            <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span>
-              {failingAutomations.length} fluxo com erro ativo ({failingAutomations.map((f) => f.name).join(", ")}).
-            </span>
-          </div>
-        )}
-        <Card className="space-y-4 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <SectionLabel>Dados reais do provider</SectionLabel>
-              <p className="mt-1 text-16 font-semibold">
-                {snapshot.automations.length} fluxos · {snapshot.executions.length} execuções
-              </p>
-            </div>
-            <Badge tone="neutral">Módulo completo na Etapa 5</Badge>
-          </div>
-          <ul className="divide-y divide-line">
-            {snapshot.automations.map((item) => (
-              <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-14">
-                <span className="font-medium text-fg">{item.name}</span>
-                <Badge tone={AUTOMATION_TONE[item.status]}>{AUTOMATION_LABEL[item.status]}</Badge>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      </div>
-    );
+    return <AutomationsModule snapshot={snapshot} onRefresh={onRefresh} />;
   }
 
   if (moduleId === "financial") {
-    if (snapshot.ledger.length === 0) {
-      return (
-        <StateView
-          kind="empty"
-          title="Nenhum lançamento financeiro"
-          description="Registre receitas e custos para visualizar margem e evolução mensal."
-          actionLabel="Atualizar dados"
-          onAction={onRefresh}
-        />
-      );
-    }
-
-    return (
-      <Card className="space-y-4 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <SectionLabel>Dados reais do provider</SectionLabel>
-            <p className="mt-1 text-16 font-semibold">{snapshot.ledger.length} lançamentos carregados</p>
-          </div>
-          <Badge tone="neutral">Módulo completo na Etapa 5</Badge>
-        </div>
-        <ul className="divide-y divide-line">
-          {snapshot.ledger.slice(0, 5).map((entry) => (
-            <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-14">
-              <div>
-                <p className="font-medium text-fg">{entry.description}</p>
-                <p className="text-12 text-muted">
-                  {entry.category} · {entry.occurredOn}
-                </p>
-              </div>
-              <Badge tone={entry.type === "custo" ? "danger" : "positive"}>{BRL.format(entry.amount)}</Badge>
-            </li>
-          ))}
-        </ul>
-      </Card>
-    );
+    return <FinancialModule snapshot={snapshot} onRefresh={onRefresh} />;
   }
 
   // diagnostic
@@ -239,7 +107,7 @@ function ModulePreview({
               <p className="font-medium text-fg">{lead.company}</p>
               <p className="text-12 text-muted">{lead.contactName}</p>
             </div>
-            <span className="text-14 font-medium text-fg">{BRL.format(lead.estimatedValue)}</span>
+            <span className="text-14 font-medium text-fg">{formatCurrency(lead.estimatedValue)}</span>
           </li>
         ))}
       </ul>

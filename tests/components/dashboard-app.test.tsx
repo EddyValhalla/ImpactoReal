@@ -55,13 +55,14 @@ describe("DashboardApp — Passo C integration", () => {
     expect(screen.getByText("Clínica Sorriso Pleno")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Clientes e Resultados" }));
-    expect(screen.getByText("Clínica Aurora Odontologia")).toBeInTheDocument();
+    expect(screen.getByLabelText("Carteira de clientes")).toBeInTheDocument();
+    expect(screen.getAllByText("Clínica Aurora Odontologia").length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole("button", { name: "Automações" }));
-    expect(screen.getByText(/7 fluxos/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Saúde dos fluxos n8n")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Financeiro" }));
-    expect(screen.getByText(/lançamentos carregados/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Tabela de lançamentos")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Diagnóstico" }));
     expect(screen.getByText(/leads em etapa de diagnóstico/)).toBeInTheDocument();
