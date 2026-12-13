@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+dist
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.agents/preview.pid
+.agents/preview.log

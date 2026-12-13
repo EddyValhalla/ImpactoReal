@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Brand tokens — single source of truth. Components never use raw hex. */
+:root {
+  --ir-void: #0b0c0b;
+  --ir-graphite: #121212;
+  --ir-surface: #1a1b19;
+  --ir-surface-2: #212320;
+  --ir-line: #2a2c28;
+  --ir-chumbo: #333333;
+  --ir-lime: #ccff33;
+  --ir-lime-dim: #a8d62a;
+  --ir-text: #f5f6f4;
+  --ir-muted: #9aa096;
+  --ir-positive: #7fd94a;
+  --ir-danger: #f2545b;
+  --ir-warn: #f0b429;
+
+  --ir-card-gradient: linear-gradient(180deg, var(--ir-surface), var(--ir-graphite));
+  --ir-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ir-sidebar-w: 248px;
+  --ir-sidebar-w-collapsed: 72px;
+}
+
+/* Reset Tailwind defaults so only brand tokens exist. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-void: var(--ir-void);
+  --color-graphite: var(--ir-graphite);
+  --color-surface: var(--ir-surface);
+  --color-surface-2: var(--ir-surface-2);
+  --color-line: var(--ir-line);
+  --color-chumbo: var(--ir-chumbo);
+  --color-lime: var(--ir-lime);
+  --color-lime-dim: var(--ir-lime-dim);
+  --color-fg: var(--ir-text);
+  --color-muted: var(--ir-muted);
+  --color-positive: var(--ir-positive);
+  --color-danger: var(--ir-danger);
+  --color-warn: var(--ir-warn);
+
+  /* Type scale: 12 / 13 / 14 / 16 / 20 / 24 / 32 / 44 */
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-32: 32px;
+  --text-44: 44px;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 4px 12px rgb(0 0 0 / 0.35);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--ir-void);
+}
+
+body {
+  background: var(--ir-void);
+  color: var(--ir-text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ir-lime);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--ir-chumbo);
+  color: var(--ir-text);
+}
+
+@keyframes ir-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ir-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.ir-enter {
+  animation: ir-enter 220ms var(--ir-ease) both;
+}
+
+.ir-skeleton {
+  background: linear-gradient(90deg, var(--ir-surface) 25%, var(--ir-surface-2) 50%, var(--ir-surface) 75%);
+  background-size: 200% 100%;
+  animation: ir-shimmer 1.6s linear infinite;
+}
+
+.ir-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ir-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: white;
+  }
+}
