@@ -67,8 +67,8 @@ export function AppShell({
         loggingOut={loggingOut}
       />
 
-      <div className="transition-[padding] duration-200 ease-out md:pl-(--sb)">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-graphite/95 px-4 md:hidden">
+      <div className="transition-[padding] duration-200 ease-out md:pl-(--sb) print:pl-0">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-graphite/95 px-4 md:hidden print:hidden">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}

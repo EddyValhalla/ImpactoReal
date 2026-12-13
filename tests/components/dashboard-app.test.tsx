@@ -65,7 +65,8 @@ describe("DashboardApp — Passo C integration", () => {
     expect(screen.getByLabelText("Tabela de lançamentos")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Diagnóstico" }));
-    expect(screen.getByText(/leads em etapa de diagnóstico/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Selecionar cliente do diagnóstico")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Imprimir PDF/i })).toBeInTheDocument();
   });
 
   it("shows error state and recovers via retry", async () => {

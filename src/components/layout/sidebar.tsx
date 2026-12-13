@@ -132,7 +132,7 @@ export function DesktopSidebar({
 }: SidebarProps) {
   return (
     <aside
-      className="fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-line bg-graphite transition-[width] duration-200 ease-out md:flex"
+      className="fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-line bg-graphite transition-[width] duration-200 ease-out md:flex print:hidden"
       style={{ width: collapsed ? "var(--ir-sidebar-w-collapsed)" : "var(--ir-sidebar-w)" }}
     >
       <div className={cn("flex h-16 items-center border-b border-line px-5", collapsed && "justify-center px-0")}>

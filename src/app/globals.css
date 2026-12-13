@@ -141,6 +141,19 @@ body {
 @media print {
   html,
   body {
-    background: white;
+    background: var(--ir-void);
+    color: var(--ir-text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .ir-print-slide {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .ir-print-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 }

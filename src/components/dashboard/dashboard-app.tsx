@@ -7,14 +7,13 @@ import { AppShell } from "@/components/layout/app-shell";
 import { AutomationsModule } from "@/components/modules/automations-module";
 import { ClientsModule } from "@/components/modules/clients-module";
 import { CommercialModule } from "@/components/modules/commercial-module";
+import { DiagnosticModule } from "@/components/modules/diagnostic-module";
 import { FinancialModule } from "@/components/modules/financial-module";
 import { OverviewModule } from "@/components/modules/overview-module";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, SectionLabel } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StateView } from "@/components/ui/state-view";
-import { formatCurrency } from "@/lib/format";
 import { NAV_ITEMS, type ModuleId } from "@/lib/navigation";
 import type { DashboardSnapshot } from "@/types/dashboard";
 
@@ -46,7 +45,7 @@ function LoadingSkeleton() {
   );
 }
 
-function ModulePreview({
+function ActiveModule({
   moduleId,
   snapshot,
   onRefresh,
@@ -57,62 +56,20 @@ function ModulePreview({
   onRefresh: () => void;
   onNavigate: (id: ModuleId) => void;
 }) {
-  if (moduleId === "overview") {
-    return <OverviewModule snapshot={snapshot} onRefresh={onRefresh} onNavigate={onNavigate} />;
+  switch (moduleId) {
+    case "overview":
+      return <OverviewModule snapshot={snapshot} onRefresh={onRefresh} onNavigate={onNavigate} />;
+    case "commercial":
+      return <CommercialModule snapshot={snapshot} onRefresh={onRefresh} />;
+    case "clients":
+      return <ClientsModule snapshot={snapshot} onRefresh={onRefresh} />;
+    case "automations":
+      return <AutomationsModule snapshot={snapshot} onRefresh={onRefresh} />;
+    case "financial":
+      return <FinancialModule snapshot={snapshot} onRefresh={onRefresh} />;
+    case "diagnostic":
+      return <DiagnosticModule snapshot={snapshot} onRefresh={onRefresh} />;
   }
-
-  if (moduleId === "commercial") {
-    return <CommercialModule snapshot={snapshot} onRefresh={onRefresh} />;
-  }
-
-  if (moduleId === "clients") {
-    return <ClientsModule snapshot={snapshot} onRefresh={onRefresh} />;
-  }
-
-  if (moduleId === "automations") {
-    return <AutomationsModule snapshot={snapshot} onRefresh={onRefresh} />;
-  }
-
-  if (moduleId === "financial") {
-    return <FinancialModule snapshot={snapshot} onRefresh={onRefresh} />;
-  }
-
-  // diagnostic
-  const diagnosticLeads = snapshot.leads.filter((lead) => lead.stage === "diagnostico");
-  if (diagnosticLeads.length === 0) {
-    return (
-      <StateView
-        kind="empty"
-        title="Nenhum diagnóstico em andamento"
-        description="Leads na etapa de diagnóstico aparecerão aqui para o modo apresentação."
-        actionLabel="Atualizar dados"
-        onAction={onRefresh}
-      />
-    );
-  }
-
-  return (
-    <Card className="space-y-4 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <SectionLabel>Dados reais do provider</SectionLabel>
-          <p className="mt-1 text-16 font-semibold">{diagnosticLeads.length} leads em etapa de diagnóstico</p>
-        </div>
-        <Badge tone="neutral">Modo apresentação na Etapa 6</Badge>
-      </div>
-      <ul className="divide-y divide-line">
-        {diagnosticLeads.map((lead) => (
-          <li key={lead.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-14">
-            <div>
-              <p className="font-medium text-fg">{lead.company}</p>
-              <p className="text-12 text-muted">{lead.contactName}</p>
-            </div>
-            <span className="text-14 font-medium text-fg">{formatCurrency(lead.estimatedValue)}</span>
-          </li>
-        ))}
-      </ul>
-    </Card>
-  );
 }
 
 export function DashboardApp({
@@ -182,7 +139,7 @@ export function DashboardApp({
       onLogout={providerMode === "supabase" ? handleLogout : undefined}
       loggingOut={loggingOut}
     >
-      <header className="ir-enter mb-8 flex flex-wrap items-end justify-between gap-4">
+      <header className="ir-enter mb-8 flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div className="space-y-2">
           <SectionLabel>Impacto Real</SectionLabel>
           <h1 className="text-32 font-bold tracking-[-0.03em]">{current.label}</h1>
@@ -220,7 +177,7 @@ export function DashboardApp({
           onAction={refreshData}
         />
       ) : (
-        <ModulePreview moduleId={active} snapshot={snapshot} onRefresh={refreshData} onNavigate={setActive} />
+        <ActiveModule moduleId={active} snapshot={snapshot} onRefresh={refreshData} onNavigate={setActive} />
       )}
     </AppShell>
   );
