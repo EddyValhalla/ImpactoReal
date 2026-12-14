@@ -40,7 +40,16 @@ describe("Stage 4 — OverviewModule and CommercialModule", () => {
   it("filters, searches, sorts and highlights stalled leads (> 7 days) in CommercialModule", async () => {
     const snapshot = await loadSnapshot(createDemoProvider(NOW), NOW);
 
-    render(<CommercialModule snapshot={snapshot} onRefresh={vi.fn()} />);
+    render(
+      <CommercialModule
+        snapshot={snapshot}
+        providerMode="demo"
+        onRefresh={vi.fn()}
+        onSaveLead={vi.fn().mockResolvedValue(null)}
+        onDeleteLead={vi.fn().mockResolvedValue(null)}
+        onMoveLeadStage={vi.fn().mockResolvedValue(null)}
+      />,
+    );
 
     expect(screen.getByText(/parados há mais de 7 dias/)).toBeInTheDocument();
     expect(screen.getByText("Leads por origem")).toBeInTheDocument();

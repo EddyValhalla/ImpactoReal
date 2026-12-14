@@ -132,8 +132,8 @@ Eventos aceitos pelo schema do servidor:
 ## Estrutura de Módulos
 
 1. **Visão Geral:** 6 KPIs com variação de período, gráfico Leads vs. Fechamentos (6 meses), funil horizontal de 4 etapas e lista de próximas ações com etiqueta de atraso.
-2. **Comercial:** Funil detalhado clicável por etapa, destaque de alerta para leads parados `> 7 dias`, tabela ordenável/filtrável com busca e gráficos por origem e segmento.
-3. **Clientes e Resultados:** Cards com ROI calculado a partir de `lancamentos`, tabela comparativa com totais no rodapé, gráfico horizontal de horas economizadas e bloco de cases.
+2. **Comercial:** Funil detalhado clicável por etapa, alternância **Tabela / Kanban drag-and-drop** (com seletor de etapa acessível por teclado), destaque de alerta para leads parados `> 7 dias`, busca/filtros/ordenação, modal de criação/edição/exclusão de leads (`POST /api/leads`, `PATCH/DELETE /api/leads/[id]`) e gráficos por origem e segmento.
+3. **Clientes e Resultados:** Cards com ROI calculado a partir de `lancamentos`, modal de criação/edição/exclusão de clientes (`POST /api/clients`, `PATCH/DELETE /api/clients/[id]`), tabela comparativa com totais no rodapé, gráfico horizontal de horas economizadas e bloco de cases.
 4. **Automações:** Banner persistente de erro com reexecução via backend n8n, saúde dos fluxos e histórico das últimas execuções.
-5. **Financeiro:** KPIs mensais, barras empilhadas (recorrente vs. projeto) com linha de custos sobreposta nos últimos 6 meses e tabela de lançamentos filtrável.
+5. **Financeiro:** KPIs mensais, barras empilhadas (recorrente vs. projeto) com linha de custos sobreposta nos últimos 6 meses, modal de criação e exclusão de lançamentos (`POST /api/ledger`, `DELETE /api/ledger/[id]`) e tabela filtrável.
 6. **Diagnóstico:** Modo apresentação em 5 slides com navegação por teclado (`←` / `→`), seletor de cliente, tela cheia e exportação limpa via impressão PDF.

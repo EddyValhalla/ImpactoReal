@@ -18,7 +18,14 @@ describe("Stage 5 — Clients, Automations and Financial modules", () => {
   it("renders client cards, comparative table with totals footer, hours chart and cases", async () => {
     const snapshot = await loadSnapshot(createDemoProvider(NOW), NOW);
 
-    render(<ClientsModule snapshot={snapshot} onRefresh={vi.fn()} />);
+    render(
+      <ClientsModule
+        snapshot={snapshot}
+        providerMode="demo"
+        onSaveClient={vi.fn().mockResolvedValue(null)}
+        onDeleteClient={vi.fn().mockResolvedValue(null)}
+      />,
+    );
 
     expect(screen.getByLabelText("Carteira de clientes")).toBeInTheDocument();
     expect(screen.getByText("Total (4)")).toBeInTheDocument();
@@ -59,7 +66,14 @@ describe("Stage 5 — Clients, Automations and Financial modules", () => {
   it("renders financial KPIs, 6-month chart and filterable ledger table", async () => {
     const snapshot = await loadSnapshot(createDemoProvider(NOW), NOW);
 
-    render(<FinancialModule snapshot={snapshot} onRefresh={vi.fn()} />);
+    render(
+      <FinancialModule
+        snapshot={snapshot}
+        providerMode="demo"
+        onCreateEntry={vi.fn().mockResolvedValue(null)}
+        onDeleteEntry={vi.fn().mockResolvedValue(null)}
+      />,
+    );
 
     expect(screen.getByLabelText("Indicadores financeiros")).toBeInTheDocument();
     expect(screen.getByText("Recorrente vs. Projeto com linha de custos")).toBeInTheDocument();
