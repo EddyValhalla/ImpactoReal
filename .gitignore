@@ -9,3 +9,6 @@ next-env.d.ts
 !.env.example
 .agents/preview.pid
 .agents/preview.log
+
+# gerado pelo next dev
+AGENTS.md
